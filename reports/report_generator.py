@@ -4,9 +4,24 @@ Produces JSON and styled HTML security reports from scan results.
 """
 
 import json
+import math
 import os
 from datetime import datetime
 from jinja2 import Environment, FileSystemLoader
+
+
+def format_duration(seconds: float) -> str:
+    """Format a scan duration compactly without displaying rounded 60-second remainders."""
+    value = max(0.0, float(seconds))
+    rounded_seconds = math.floor(value + 0.5)
+    if rounded_seconds < 60:
+        return f"{value:.1f}s"
+    if rounded_seconds < 3600:
+        minutes, remainder = divmod(rounded_seconds, 60)
+        return f"{minutes}m {remainder}s"
+    hours, remainder = divmod(rounded_seconds, 3600)
+    minutes = remainder // 60
+    return f"{hours}h {minutes}m"
 
 
 def generate_json_report(scan_results: dict, output_path: str) -> str:
@@ -40,6 +55,7 @@ def generate_html_report(scan_results: dict, output_path: str) -> str:
     html_path = output_path + ".html"
     template_dir = os.path.dirname(os.path.abspath(__file__))
     env = Environment(loader=FileSystemLoader(template_dir), autoescape=True)
+    env.filters["format_duration"] = format_duration
     template = env.get_template("template.html")
 
     all_findings = scan_results.get("findings", [])

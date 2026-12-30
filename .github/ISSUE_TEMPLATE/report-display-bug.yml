@@ -1,0 +1,96 @@
+name: Saved report display bug
+description: Report a layout, text, or accessibility problem in a saved HTML report.
+title: "[Report display] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional report content such as `demo.invalid`. Do not include real scan output, private targets, credentials, cookies, personal information, or identifying file paths.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is the display problem?
+      description: Briefly describe the page or report section affected.
+      placeholder: The High Risk heading overlaps the count badge.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected display
+      description: What should the report look like or do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual display
+      description: What do you see instead?
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chromium 130
+    validations:
+      required: true
+
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system and version
+      placeholder: Linux desktop
+    validations:
+      required: true
+
+  - type: input
+    id: viewport-width
+    attributes:
+      label: Viewport width
+      description: Include the unit, for example 375px or 1280px.
+      placeholder: 375px
+    validations:
+      required: true
+
+  - type: dropdown
+    id: zoom
+    attributes:
+      label: Browser zoom
+      options:
+        - 80%
+        - 90%
+        - 100%
+        - 110%
+        - 125%
+        - 150%
+        - 200%
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Short offline reproduction
+      description: Give steps using fictional data only. Do not scan a real target.
+      placeholder: |
+        1. Open a saved report rendered with demo.invalid.
+        2. Set the viewport to 375px at 100% zoom.
+        3. Navigate to the High Risk section.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Attach only a recreated screenshot. Before sharing, check the image itself for real report text, browser tabs, URL parameters, file paths, account names, local addresses, and image metadata. Remove private details or recreate the image with fictional data.
+      placeholder: You can leave this blank and describe the issue above.
+    validations:
+      required: false
