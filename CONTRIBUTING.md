@@ -33,7 +33,9 @@ For instructions on previewing the HTML report, see the [report dashboard previe
 
 ## Protect private information
 
-Use invented examples such as `demo.invalid`. Keep real reports, target details, credentials, cookies and personal information out of commits, screenshots and public discussions. Review the [report-sharing privacy checklist](docs/sharing-report-examples.md) before attaching an image or excerpt. Only test systems you own or have explicit permission to test. If you find a sensitive security issue, contact the maintainer privately before disclosing details.
+Use invented examples such as `demo.invalid`. The only allowlisted JSON report fixtures are `examples/reports/empty.json` and `examples/reports/mixed.json`; keep their data fictional and their hosts under `.invalid`. Other generated JSON and HTML reports remain ignored. Do not force-add additional report output.
+
+Keep real reports, target details, credentials, cookies and personal information out of commits, screenshots and public discussions. Review the [report-sharing privacy checklist](docs/sharing-report-examples.md) before attaching an image or excerpt. Only test systems you own or have explicit permission to test. If you find a sensitive security issue, contact the maintainer privately before disclosing details.
 
 ## Community and licensing
 

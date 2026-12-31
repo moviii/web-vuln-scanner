@@ -3,6 +3,10 @@
 *.html
 !reports/template.html
 
+# Reviewed synthetic fixtures only; all example data must use reserved .invalid hosts.
+!examples/reports/empty.json
+!examples/reports/mixed.json
+
 # Python cache
 __pycache__/
 *.py[cod]
